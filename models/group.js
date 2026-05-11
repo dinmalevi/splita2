@@ -6,25 +6,18 @@ const groupSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
-    // createdBy:{
-    //   type:mongoose.Schema.Types.ObjectId,
-    //   ref:"userInfo",
-    //   required:true
-    // },
+    createdBy:{
+      type:mongoose.Schema.Types.ObjectId,
+      ref:"userInfo",
+      required:true
+    },
     members: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'userInfo',
         required: true
     }],
     contributionAmount: {
-        type: String,
-        required: true,
-        unique: true,
-        trim: true
-    },
-    contributionFrequency :{
-        type: String,
-        enum: ['daily','weekly' ,'monthly' ,'monthly'],
+        type: String, 
         required: true,
         trim: true
     },

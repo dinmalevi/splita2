@@ -1,16 +1,21 @@
 require('dotenv').config();
 require('./config/database');
 require('./models/user');
+const swaggerUi = require('swagger-ui-express')
 const express = require('express');
 const app = express();
 const port =  2964;
 const {passport} = require('./middlewares/passport');
+const swagger = require('./utils/documentation')
 const userRoutes = require('./routes/userRoutes');
 
 const groupRouter = require('./routes/groupRouter')
+const paymentRouter =require('./routes/paymentRouter')
 app.use(express.json())
 
 const express_session = require('express-session');
+
+app.use('/apisDocs',swaggerUi.serve, swaggerUi.setup(swagger))
 
 
 
@@ -25,7 +30,8 @@ app.use(express_session({
 app.use(passport.initialize())
 app.use(passport.session())
 
-app.use(userRoutes)
+app.use('/api/v1',userRoutes)
+app.use(paymentRouter)
 
 
 app.use('/', (req, res) => {

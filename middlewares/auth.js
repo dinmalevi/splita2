@@ -1,21 +1,22 @@
 const jwt = require('jsonwebtoken')
 
-    exports.authenication =async(req,res,next)=>{
+const authenication = async (req,res,next)=>{
    try{
-    const token = req.headers.authorization.split("")[1]
+    const token = req.headers.authorization.split(' ')[1]
 if (!token){
     res.status(400).json({
-        message: "token validation failed"
+        message: "token not found"
     })
 }
 const ValidToken = await jwt.verify(token, process.env.SECRET_KEY, (err, data)=>{
     if(err){
         console.log(err.message)
         return res.status(400).json({
-            message: 'token validation failed'
+            message: 'token validation failed',
+            // data:ValidToken
         })
-        
     }
+    console.log(data)   
     req.user = data
         next()
 })
@@ -25,4 +26,7 @@ const ValidToken = await jwt.verify(token, process.env.SECRET_KEY, (err, data)=>
     })
 
  }
+}
+module.exports = {
+     authenication
 }

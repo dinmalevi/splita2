@@ -2,15 +2,18 @@ const groupModel =require('../models/group')
 
 exports.createGroup = async(req ,res)=>{
     try{
+        console.log(req.user)
      const {groupName,contributionAmount,contributionFrequency, payoutFrequency,describedGroup, totalMembers} =req.body
      
-     const group =new groupModel({
+     const group = new groupModel({
         groupName,
         contributionAmount,
+        members: req.user.id,
         contributionFrequency,
         payoutFrequency,
         describedGroup,
-        totalMembers
+        totalMembers,
+        createdBy: req.user.id
 
 })
 
@@ -22,7 +25,7 @@ res.status(201).json({
 })
     }
 catch(error){
-    console.log(error.message)
+    console.ljog(error.message)
     res.status(500).json({
         message: 'Somthing went wrong'
     })

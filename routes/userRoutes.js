@@ -4,7 +4,9 @@ const { upload } = require('../middlewares/multer');
 const { profile, loginProfile } = require('../middlewares/passport')
 const { authentication } = require('../middlewares/auth')
 
-router.post('/user', upload.single('profilePicture'), createUser);
+
+// router.post('/user', create)
+router.post('/user/:id', upload.single('profilePicture'), createUser);
 router.post('/verify-email', verifyEmail);
 
 router.post('/login', login);
