@@ -1,13 +1,12 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
-const userModel = require('../models/user');
-
+const userModel = require('../models/user')
 
 passport.use(new GoogleStrategy({
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    callbackURL: "http://localhost:2964/auth/google/callback"
-  },
+    callbackURL: process.env.call_back_url
+},  
   async (accessToken, refreshToken, profile, cb) => {
     try {
         console.log('Profile: ', profile)
@@ -49,3 +48,4 @@ const profile = passport.authenticate('google', {scope: ['profile', 'email'] })
 const loginProfile = passport.authenticate('google', { failureRedirect: '/login' })
 
 module.exports = {passport, profile, loginProfile }
+  

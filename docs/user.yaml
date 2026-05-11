@@ -1,0 +1,34 @@
+/api/v1/user/{id}:
+  post:
+    summary: Update user profile (including picture)
+    tags: [users]
+    security:
+      - bearerAuth: []
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        description: User ID
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required:
+              - bankName
+              - accountNumber
+              - profilePicture
+            properties:
+              bankName:
+                type: string
+              accountNumber:
+                type: string
+              profilePicture:
+                type: string
+                format: binary
+    responses:
+      "200":
+        description: Successfully updated profile

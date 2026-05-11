@@ -6,8 +6,10 @@ const emailTemplate = require('../email')
 const jwt = require('jsonwebtoken');
 const otpGenerator = require('otp-generator')
 
+
 exports.createUser = async (req, res) => {
     try {
+        console.log()
         const { fullName, email, phoneNumber, password } = req.body;
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(password, salt)
@@ -22,8 +24,9 @@ exports.createUser = async (req, res) => {
         }
         const users = await userModel.find()
         const newUser = new userModel(user)
+        console.log(newUser)
 
-        brevo(newUser.email, newUser.fullName, emailTemplate(newUser.fullName, newUser.otp))
+        // brevo(newUser.email, newUser.fullName, emailTemplate(newUser.fullName, newUser.otp))
 
 
         await newUser.save()
