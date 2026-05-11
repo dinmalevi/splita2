@@ -6,13 +6,6 @@ const emailTemplate = require('../email')
 const jwt = require('jsonwebtoken');
 const otpGenerator = require('otp-generator')
 
-exports.create = async (req, res) => {
-    try {
-        console.log('hello')
-    } catch (error) {
-        console.log(error)
-    }
-}
 
 exports.createUser = async (req, res) => {
     try {

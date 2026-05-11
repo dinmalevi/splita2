@@ -5,7 +5,7 @@ const { profile, loginProfile } = require('../middlewares/passport')
 const { authentication } = require('../middlewares/auth')
 
 
-// router.post('/user', create)
+router.post('/create-user', createUser)
 router.post('/user/:id', upload.single('profilePicture'), createUser);
 router.post('/verify-email', verifyEmail);
 
